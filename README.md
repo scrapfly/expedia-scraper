@@ -9,7 +9,7 @@
 
 Use `scrape_flight_search` for a route or `scrape_hotel_search` for accommodation. Each search can run on its own.
 
-[Guide](https://scrapfly.io/docs/scrape-api/getting-started) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/expedia-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/docs/scrape-api/getting-started) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/expedia-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,60 @@ poetry run python run.py scrape_flight_search '{"origin": "ORIGIN", "destination
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_flight_search`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "origin": {"type": "string"},
+      "destination": {"type": "string"},
+      "airline": {"type": ["string", "null"]},
+      "price": {"type": ["string", "null"]},
+      "departure_time": {"type": ["string", "null"]},
+      "arrival_time": {"type": ["string", "null"]},
+      "duration": {"type": ["string", "null"]},
+      "stops": {"type": ["string", "null"]},
+      "cabin_class": {"type": "string"},
+      "captured_at": {"type": "string"}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_hotel_search</code> · hotel_id, name, url, nightly_price</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "hotel_id": {"type": ["string", "null"]},
+      "name": {"type": ["string", "null"]},
+      "url": {"type": ["string", "null"]},
+      "nightly_price": {"type": ["string", "null"]},
+      "total_price": {"type": ["string", "null"]},
+      "star_rating": {"type": ["number", "null"]},
+      "review_score": {"type": ["number", "null"]},
+      "review_count": {"type": ["integer", "null"]},
+      "location": {"type": ["string", "null"]},
+      "market_country": {"type": ["string", "null"]},
+      "captured_at": {"type": "string"}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
